@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div style="text-align:right; margin:10px;">
+    <span>👤 {{ request.user.username }}</span>
+    <a href="/logout/" style="margin-left: 15px; color:red;">Logout</a>
+</div>
+
+<div class="container-box text-center">
+
+    <h1 class="text-primary mb-3" style="font-weight:700;">
+        🏭 MultiSenseNet
+    </h1>
+
+    <h5 class="text-secondary mb-4">
+        Multi-Modal Deep Learning for Machine Failure Prevention
+    </h5>
+
+    {% if user.is_authenticated %}
+        <p class="mb-3">Welcome, <strong>{{ user.username }}</strong> 👋</p>
+        <a href="/upload/" class="btn btn-blue px-4">Upload Sensor Data</a>
+    {% else %}
+        <a href="/login/" class="btn btn-blue px-4 me-2">Login</a>
+        <a href="/register/" class="btn btn-secondary px-4">Register</a>
+    {% endif %}
+
+</div>
+{% endblock %}
